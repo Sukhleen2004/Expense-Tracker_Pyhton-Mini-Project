@@ -1,0 +1,76 @@
+import datetime
+
+# A list to store all expense dictionaries
+expenses = []
+
+def add_expense(amount, description):
+    """Adds a new expense to the tracker."""
+    try:
+        amount = float(amount)
+    except ValueError:
+        print("❌ Error: Amount must be a number.")
+        return
+
+    if amount <= 0:
+        print("❌ Error: Amount must be positive.")
+        return
+
+    # Create a dictionary for the new expense
+    new_expense = {
+        'amount': amount,
+        'description': description,
+        'date': datetime.date.today().strftime('%Y-%m-%d')
+    }
+
+    expenses.append(new_expense)
+    print(f"\n✅ Expense added: ${amount:.2f} - '{description}' on {new_expense['date']}")
+
+def view_expenses():
+    """Displays all recorded expenses and the total."""
+    if not expenses:
+        print("\n📝 No expenses recorded yet.")
+        return
+
+    print("\n💰 --- Expense Report ---")
+    total = 0.0
+
+    # Print each expense
+    for i, expense in enumerate(expenses, 1):
+        print(f"{i}. [{expense['date']}] ${expense['amount']:.2f} - {expense['description']}")
+        total += expense['amount']
+
+    print("---" * 10)
+    print(f"💸 *Total Expenses:* ${total:.2f}")
+    print("---" * 10)
+
+def main():
+    """The main function to run the expense tracker."""
+    print("--- Simple Expense Tracker ---")
+    
+    while True:
+        print("\n\nSelect an action:")
+        print("1: *Add* new expense")
+        print("2: *View* all expenses")
+        print("3: *Exit*")
+        
+        choice = input("Enter choice (1, 2, or 3): ")
+        
+        if choice == '1':
+            print("\n--- Add Expense ---")
+            amount_str = input("Enter amount (e.g., 50.00): $")
+            description = input("Enter description (e.g., Groceries, Dinner): ")
+            add_expense(amount_str, description)
+            
+        elif choice == '2':
+            view_expenses()
+            
+        elif choice == '3':
+            print("\n👋 Exiting the Expense Tracker. Goodbye!")
+            break
+            
+        else:
+            print("\n⚠ Invalid choice. Please enter 1, 2, or 3.")
+
+# This ensures the main() function is called when the script is run
+if __name__ == "__main__":
+    main()
